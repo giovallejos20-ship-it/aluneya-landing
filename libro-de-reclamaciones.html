@@ -65,11 +65,14 @@
   .hoja dt,.hoja dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
   .hoja dt{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gris);padding-top:12px}
   .hoja dd{white-space:pre-wrap}
+  .hoja .ayuda{margin-top:8px}
+  .aviso{margin-top:20px;padding:16px;border:1px solid #8a2b1a;display:grid;gap:14px;font-size:14px}
+  .aviso b{font-weight:500}
   .hoja .acciones{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   footer{background:var(--navy);color:var(--crema);padding-block:28px 36px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
   footer .wrap{max-width:1440px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   @media (max-width:640px){.wordmark{font-size:18px;letter-spacing:.22em}.wordmark img{height:24px}.volver{font-size:11px}.fila,.hoja .acciones{grid-template-columns:1fr}.proveedor li,.hoja dl{grid-template-columns:1fr;gap:2px}.hoja dt{border-bottom:0;padding-bottom:0}}
-  @media print{header,footer,form,.intro,.proveedor,h1,.label.top,.hoja .acciones{display:none!important}body{background:#fff}main{padding:0}.hoja{display:block;border:0;margin:0;padding:0}}
+  @media print{header,footer,form,.intro,.proveedor,h1,.label.top,.hoja .acciones,.aviso{display:none!important}body{background:#fff}main{padding:0}.hoja{display:block;border:0;margin:0;padding:0}}
 </style>
 </head>
 <body>
@@ -157,6 +160,11 @@
       <p class="label">Hoja de reclamación virtual</p>
       <h2>Recibimos tu reclamación</h2>
       <p class="numero" id="hoja-numero"></p>
+      <p class="ayuda" id="hoja-ok">Te enviamos una copia a tu correo. Si no la ves, revisa spam. Te responderemos en un plazo no mayor a 15 días hábiles.</p>
+      <div class="aviso" id="hoja-aviso" hidden>
+        <p><b>Falta un paso:</b> no pudimos enviar tu reclamación por correo. Toca el botón para enviarla por WhatsApp con todos los datos y quedará registrada.</p>
+        <a class="btn" id="hoja-wa" href="https://wa.me/51918158168" target="_blank" rel="noopener">Enviar reclamación por WhatsApp</a>
+      </div>
       <dl id="hoja-datos"></dl>
       <div class="acciones">
         <button class="btn" type="button" onclick="window.print()">Descargar o imprimir copia</button>
@@ -221,30 +229,20 @@
     Object.keys(datos).forEach(k => { cuerpo[etiquetas[k]] = datos[k]; });
     cuerpo.email = datos.email;
 
+    let enviado = false;
     try{
+      const ctrl = new AbortController();
+      const corte = setTimeout(() => ctrl.abort(), 20000);
       const r = await fetch('https://formsubmit.co/ajax/' + CORREO, {
-        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(cuerpo)
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(cuerpo), signal:ctrl.signal
       });
-      if (!r.ok) throw new Error('envío');
-    }catch(err){
-      enviar.disabled = false; enviar.textContent = 'Enviar hoja de reclamación';
-      error.textContent = 'No pudimos enviar tu reclamación. Inténtalo de nuevo o escríbenos por WhatsApp al 918 158 168.';
-      return;
-    }
+      clearTimeout(corte);
+      const j = await r.json().catch(() => ({}));
+      enviado = r.ok && String(j.success) === 'true';
+    }catch(err){ enviado = false; }
 
-    document.getElementById('hoja-numero').textContent = 'N.° ' + n + ' · ALUNEYA S.A.C. · RUC 20616870701';
-    const dl = document.getElementById('hoja-datos'); dl.textContent = '';
-    Object.keys(datos).forEach(k => {
-      const dt = document.createElement('dt'); dt.textContent = etiquetas[k];
-      const dd = document.createElement('dd'); dd.textContent = datos[k];
-      dl.append(dt, dd);
-    });
-    form.style.display = 'none';
-    const hoja = document.getElementById('hoja');
-    hoja.classList.add('visible'); hoja.focus();
-    window.scrollTo({top: hoja.offsetTop - 24});
-  });
-})();
-</script>
-</body>
-</html>
+    // Respaldo: si el correo no salió, el reclamo se envía por WhatsApp para que no se pierda.
+    const texto = 'LIBRO DE RECLAMACIONES - ALUNEYA S.A.C. (RUC 20616870701)\nHoja N.° ' + n + '\n\n' +
+      Object.keys(datos).map(k => etiquetas[k] + ': ' + datos[k]).join('\n');
+    const wa = document.getElementById('hoja-w

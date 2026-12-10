@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libro de Reclamaciones | Aluneya</title>
+<meta name="description" content="Libro de Reclamaciones virtual de ALUNEYA S.A.C., RUC 20616870701, conforme al Código de Protección y Defensa del Consumidor.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141726">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Figtree:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#141726;--crema:#EAD8B1;--sol:#FBB462;--ambar:#FCC266;--gris:#585A6A;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Figtree","Helvetica Neue",Arial,system-ui,sans-serif;
+    --pad:clamp(16px,7vw,112px);--line:rgba(20,23,38,.16)}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font:300 16px/1.6 var(--sans);background:var(--crema);color:var(--navy);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  [hidden]{display:none!important}
+  :focus-visible{outline:1px solid currentColor;outline-offset:3px}
+  .wrap{max-width:920px;margin-inline:auto;padding-inline:var(--pad)}
+  header{background:var(--navy);color:var(--crema);border-bottom:1px solid rgba(234,216,177,.22)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+  .wordmark{display:flex;align-items:center;gap:12px;font:500 22px/1 var(--serif);letter-spacing:.3em;text-decoration:none}
+  .wordmark img{height:28px;width:auto}
+  .volver{font:400 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;text-decoration:none}
+  .volver:hover{text-decoration:underline;text-underline-offset:4px}
+  main{padding-block:clamp(48px,8vw,96px)}
+  .label{font:400 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--gris)}
+  h1{margin-top:12px;font:500 clamp(40px,5vw,64px)/1 var(--serif);letter-spacing:-.01em}
+  .intro{margin-top:20px;color:var(--gris);max-width:60ch}
+  .proveedor{margin-top:40px;list-style:none;border-top:1px solid var(--navy)}
+  .proveedor li{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .proveedor li span:first-child,.campo span,legend{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gris)}
+  form{margin-top:56px;display:grid;gap:48px}
+  fieldset{border:0;display:grid;gap:24px}
+  legend{display:block;width:100%;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--navy);color:var(--navy);font-weight:500}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .campo{display:grid;gap:6px}
+  input,select,textarea{font:300 16px/1.4 var(--sans);color:var(--navy);background:transparent;border:0;border-bottom:1px solid var(--navy);padding:8px 0;width:100%;border-radius:0}
+  textarea{min-height:110px;resize:vertical;border:1px solid var(--navy);padding:10px 12px}
+  input:focus,select:focus{outline:none;border-bottom-width:2px;padding-bottom:7px}
+  textarea:focus{outline:none;border-width:2px;padding:9px 11px}
+  .opciones{display:grid;gap:12px}
+  .opcion{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;cursor:pointer}
+  .opcion input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy)}
+  .opcion b{font-weight:500}
+  .opcion small{display:block;color:var(--gris);font-size:13px}
+  .ayuda{font-size:13px;color:var(--gris)}
+  .error{font-size:14px;font-weight:500;color:#8a2b1a}
+  .error:empty{display:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:14px 30px;
+    font:400 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--crema);background:var(--navy);border:1px solid var(--navy);cursor:pointer}
+  .btn:hover{background:transparent;color:var(--navy)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .btn.linea{background:transparent;color:var(--navy)}
+  .btn.linea:hover{background:var(--navy);color:var(--crema)}
+  .legal{font-size:13px;color:var(--gris);display:grid;gap:8px;border-top:1px solid var(--line);padding-top:20px}
+  .hoja{display:none;margin-top:56px;border:1px solid var(--navy);padding:clamp(20px,4vw,40px);background:#fff}
+  .hoja.visible{display:block}
+  .hoja h2{font:500 32px/1.05 var(--serif)}
+  .hoja .numero{margin-top:8px;font-weight:500}
+  .hoja dl{margin-top:24px;display:grid;grid-template-columns:minmax(140px,220px) 1fr;border-top:1px solid var(--navy)}
+  .hoja dt,.hoja dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .hoja dt{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gris);padding-top:12px}
+  .hoja dd{white-space:pre-wrap}
+  .hoja .acciones{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  footer{background:var(--navy);color:var(--crema);padding-block:28px 36px;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+  footer .wrap{max-width:1440px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  @media (max-width:640px){.wordmark{font-size:18px;letter-spacing:.22em}.wordmark img{height:24px}.volver{font-size:11px}.fila,.hoja .acciones{grid-template-columns:1fr}.proveedor li,.hoja dl{grid-template-columns:1fr;gap:2px}.hoja dt{border-bottom:0;padding-bottom:0}}
+  @media print{header,footer,form,.intro,.proveedor,h1,.label.top,.hoja .acciones{display:none!important}body{background:#fff}main{padding:0}.hoja{display:block;border:0;margin:0;padding:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="wordmark" href="index.html" aria-label="Aluneya, inicio"><img src="aluneya-isotipo.png" alt="" width="113" height="120">ALUNEYA</a>
+    <a class="volver" href="index.html">Volver a la tienda</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="label top">Atención al consumidor</p>
+    <h1>Libro de Reclamaciones</h1>
+    <p class="intro">Conforme al Código de Protección y Defensa del Consumidor, este establecimiento cuenta con un Libro de Reclamaciones virtual a tu disposición. Al enviarlo, recibirás una copia de tu hoja de reclamación en tu correo y podrás descargarla en esta misma página.</p>
+
+    <ul class="proveedor">
+      <li><span>Razón social</span><span>ALUNEYA S.A.C.</span></li>
+      <li><span>RUC</span><span>20616870701</span></li>
+      <li><span>Domicilio fiscal</span><span>Jr. Huaraz 731, Breña, Lima</span></li>
+      <li><span>Contacto</span><span>WhatsApp 918 158 168</span></li>
+    </ul>
+
+    <form id="form-libro" novalidate>
+      <fieldset>
+        <legend>1. Identificación del consumidor reclamante</legend>
+        <div class="fila">
+          <label class="campo"><span>Nombres *</span><input name="nombres" autocomplete="given-name" required></label>
+          <label class="campo"><span>Apellidos *</span><input name="apellidos" autocomplete="family-name" required></label>
+        </div>
+        <div class="fila">
+          <label class="campo"><span>Tipo de documento *</span>
+            <select name="tipo_documento" required>
+              <option value="DNI">DNI</option><option value="Carné de extranjería">Carné de extranjería</option>
+              <option value="Pasaporte">Pasaporte</option><option value="RUC">RUC</option>
+            </select>
+          </label>
+          <label class="campo"><span>Número de documento *</span><input name="numero_documento" inputmode="numeric" required></label>
+        </div>
+        <label class="campo"><span>Domicilio *</span><input name="domicilio" autocomplete="street-address" required></label>
+        <div class="fila">
+          <label class="campo"><span>Teléfono *</span><input name="telefono" type="tel" autocomplete="tel" required></label>
+          <label class="campo"><span>Correo electrónico *</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="opcion"><input type="checkbox" id="menor" name="es_menor"><span>Soy menor de edad<small>Completa los datos de tu padre, madre o apoderado.</small></span></label>
+        <label class="campo" id="campo-apoderado" hidden><span>Padre, madre o apoderado (nombre y documento)</span><input name="apoderado"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Identificación del bien contratado</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="tipo_bien" value="Producto" checked><span><b>Producto</b></span></label>
+          <label class="opcion"><input type="radio" name="tipo_bien" value="Servicio"><span><b>Servicio</b></span></label>
+        </div>
+        <div class="fila">
+          <label class="campo"><span>Monto reclamado (S/)</span><input name="monto" inputmode="decimal" placeholder="0.00"></label>
+          <label class="campo"><span>N.° de boleta o pedido</span><input name="comprobante"></label>
+        </div>
+        <label class="campo"><span>Descripción del producto o servicio *</span><input name="descripcion" value="Despertador de luz Aluneya" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Detalle de la reclamación y pedido del consumidor</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="tipo" value="Reclamo" checked><span><b>Reclamo</b><small>Disconformidad relacionada con los productos o servicios.</small></span></label>
+          <label class="opcion"><input type="radio" name="tipo" value="Queja"><span><b>Queja</b><small>Disconformidad no relacionada con los productos o servicios, o malestar o descontento respecto a la atención al público.</small></span></label>
+        </div>
+        <label class="campo"><span>Detalle *</span><textarea name="detalle" required></textarea></label>
+        <label class="campo"><span>Pedido *</span><textarea name="pedido" required placeholder="¿Qué solución esperas?"></textarea></label>
+      </fieldset>
+
+      <div class="legal">
+        <p>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el Indecopi.</p>
+        <p>El proveedor deberá dar respuesta al reclamo en un plazo no mayor a quince (15) días hábiles.</p>
+        <p>Tus datos se usan solo para atender tu reclamo. <a href="privacidad.html">Política de privacidad</a></p>
+      </div>
+      <label class="opcion"><input type="checkbox" name="conformidad" required><span>Declaro que los datos consignados son verdaderos y estoy conforme con el contenido de mi reclamación.</span></label>
+
+      <p class="error" id="error" role="alert"></p>
+      <button class="btn" type="submit" id="enviar">Enviar hoja de reclamación</button>
+    </form>
+
+    <section class="hoja" id="hoja" tabindex="-1" aria-live="polite">
+      <p class="label">Hoja de reclamación virtual</p>
+      <h2>Recibimos tu reclamación</h2>
+      <p class="numero" id="hoja-numero"></p>
+      <dl id="hoja-datos"></dl>
+      <div class="acciones">
+        <button class="btn" type="button" onclick="window.print()">Descargar o imprimir copia</button>
+        <a class="btn linea" href="index.html">Volver a la tienda</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 ALUNEYA S.A.C. · RUC 20616870701 · Lima, Perú</span><a href="index.html">aluneya</a></div>
+</footer>
+
+<script>
+(function(){
+  // Correo donde llegan los reclamos (FormSubmit). Cambiar aquí si usas otro.
+  const CORREO = 'giovallejos20@gmail.com';
+  const form = document.getElementById('form-libro');
+  const error = document.getElementById('error');
+  const enviar = document.getElementById('enviar');
+  const menor = document.getElementById('menor');
+  const apoderado = document.getElementById('campo-apoderado');
+  menor.addEventListener('change', () => { apoderado.hidden = !menor.checked; });
+
+  const etiquetas = {
+    fecha:'Fecha', nombres:'Nombres', apellidos:'Apellidos', tipo_documento:'Tipo de documento', numero_documento:'Número de documento',
+    domicilio:'Domicilio', telefono:'Teléfono', email:'Correo electrónico', apoderado:'Padre, madre o apoderado',
+    tipo_bien:'Bien contratado', monto:'Monto reclamado (S/)', comprobante:'Boleta o pedido', descripcion:'Descripción',
+    tipo:'Tipo', detalle:'Detalle', pedido:'Pedido del consumidor'
+  };
+
+  function numero(){
+    const d = new Date(), z = n => String(n).padStart(2,'0');
+    return 'ALU-' + d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds());
+  }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const faltan = [...form.querySelectorAll('[required]')].filter(el => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    if (faltan.length){
+      error.textContent = 'Completa los campos marcados con * y acepta la declaración final.';
+      faltan[0].focus(); return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(form.email.value.trim())){
+      error.textContent = 'Revisa tu correo electrónico.'; form.email.focus(); return;
+    }
+    error.textContent = '';
+    enviar.disabled = true; enviar.textContent = 'Enviando…';
+
+    const n = numero();
+    const fecha = new Date().toLocaleString('es-PE', {dateStyle:'long', timeStyle:'short'});
+    const datos = {fecha};
+    new FormData(form).forEach((v,k) => { if (etiquetas[k] && String(v).trim()) datos[k] = String(v).trim(); });
+
+    const cuerpo = {
+      _subject: 'Libro de Reclamaciones ' + n + ' · ' + datos.tipo,
+      _template: 'table', _captcha: 'false',
+      _autoresponse: 'Hola ' + datos.nombres + ', recibimos tu hoja de reclamación N.° ' + n + ' en el Libro de Reclamaciones de ALUNEYA S.A.C. (RUC 20616870701). Te responderemos en un plazo no mayor a 15 días hábiles. Guarda este correo como constancia.',
+      'N.° de hoja': n,
+      'Proveedor': 'ALUNEYA S.A.C. · RUC 20616870701 · Jr. Huaraz 731, Breña, Lima'
+    };
+    Object.keys(datos).forEach(k => { cuerpo[etiquetas[k]] = datos[k]; });
+    cuerpo.email = datos.email;
+
+    try{
+      const r = await fetch('https://formsubmit.co/ajax/' + CORREO, {
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(cuerpo)
+      });
+      if (!r.ok) throw new Error('envío');
+    }catch(err){
+      enviar.disabled = false; enviar.textContent = 'Enviar hoja de reclamación';
+      error.textContent = 'No pudimos enviar tu reclamación. Inténtalo de nuevo o escríbenos por WhatsApp al 918 158 168.';
+      return;
+    }
+
+    document.getElementById('hoja-numero').textContent = 'N.° ' + n + ' · ALUNEYA S.A.C. · RUC 20616870701';
+    const dl = document.getElementById('hoja-datos'); dl.textContent = '';
+    Object.keys(datos).forEach(k => {
+      const dt = document.createElement('dt'); dt.textContent = etiquetas[k];
+      const dd = document.createElement('dd'); dd.textContent = datos[k];
+      dl.append(dt, dd);
+    });
+    form.style.display = 'none';
+    const hoja = document.getElementById('hoja');
+    hoja.classList.add('visible'); hoja.focus();
+    window.scrollTo({top: hoja.offsetTop - 24});
+  });
+})();
+</script>
+</body>
+</html>

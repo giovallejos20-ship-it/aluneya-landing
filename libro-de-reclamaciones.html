@@ -88,7 +88,7 @@
   <div class="wrap">
     <p class="label top">Atención al consumidor</p>
     <h1>Libro de Reclamaciones</h1>
-    <p class="intro">Conforme al Código de Protección y Defensa del Consumidor, este establecimiento cuenta con un Libro de Reclamaciones virtual a tu disposición. Al enviarlo, recibirás una copia de tu hoja de reclamación en tu correo y podrás descargarla en esta misma página.</p>
+    <p class="intro">Conforme al Código de Protección y Defensa del Consumidor, este establecimiento cuenta con un Libro de Reclamaciones virtual a tu disposición. Al enviarlo, se genera tu hoja de reclamación con su número, que puedes descargar en esta misma página.</p>
 
     <ul class="proveedor">
       <li><span>Razón social</span><span>ALUNEYA S.A.C.</span></li>
@@ -160,10 +160,9 @@
       <p class="label">Hoja de reclamación virtual</p>
       <h2>Recibimos tu reclamación</h2>
       <p class="numero" id="hoja-numero"></p>
-      <p class="ayuda" id="hoja-ok">Te enviamos una copia a tu correo. Si no la ves, revisa spam. Te responderemos en un plazo no mayor a 15 días hábiles.</p>
-      <div class="aviso" id="hoja-aviso" hidden>
-        <p><b>Falta un paso:</b> no pudimos enviar tu reclamación por correo. Toca el botón para enviarla por WhatsApp con todos los datos y quedará registrada.</p>
-        <a class="btn" id="hoja-wa" href="https://wa.me/51918158168" target="_blank" rel="noopener">Enviar reclamación por WhatsApp</a>
+      <div class="aviso" id="hoja-aviso">
+        <p><b>Último paso:</b> toca el botón para enviarnos tu hoja de reclamación por WhatsApp. Se abre con todos tus datos ya escritos: solo dale enviar. Te responderemos en un plazo no mayor a 15 días hábiles.</p>
+        <a class="btn" id="hoja-wa" href="https://wa.me/51918158168" target="_blank" rel="noopener">Enviar mi hoja por WhatsApp</a>
       </div>
       <dl id="hoja-datos"></dl>
       <div class="acciones">
@@ -222,27 +221,40 @@
     const cuerpo = {
       _subject: 'Libro de Reclamaciones ' + n + ' · ' + datos.tipo,
       _template: 'table', _captcha: 'false',
-      _autoresponse: 'Hola ' + datos.nombres + ', recibimos tu hoja de reclamación N.° ' + n + ' en el Libro de Reclamaciones de ALUNEYA S.A.C. (RUC 20616870701). Te responderemos en un plazo no mayor a 15 días hábiles. Guarda este correo como constancia.',
+      _autoresponse: 'Hola ' + (datos.nombres||'') + ', recibimos tu hoja de reclamación N.° ' + n + ' en el Libro de Reclamaciones de ALUNEYA S.A.C. (RUC 20616870701). Te responderemos en un plazo no mayor a 15 días hábiles. Guarda este correo como constancia.',
       'N.° de hoja': n,
       'Proveedor': 'ALUNEYA S.A.C. · RUC 20616870701 · Jr. Huaraz 731, Breña, Lima'
     };
     Object.keys(datos).forEach(k => { cuerpo[etiquetas[k]] = datos[k]; });
     cuerpo.email = datos.email;
 
-    let enviado = false;
+    // 1) Se intenta enviar por correo en segundo plano (no se espera la respuesta).
     try{
-      const ctrl = new AbortController();
-      const corte = setTimeout(() => ctrl.abort(), 20000);
-      const r = await fetch('https://formsubmit.co/ajax/' + CORREO, {
+      fetch('https://formsubmit.co/ajax/' + CORREO, {
         method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(cuerpo), signal:ctrl.signal
-      });
-      clearTimeout(corte);
-      const j = await r.json().catch(() => ({}));
-      enviado = r.ok && String(j.success) === 'true';
-    }catch(err){ enviado = false; }
+        body:JSON.stringify(cuerpo), keepalive:true
+      }).catch(() => {});
+    }catch(err){}
 
-    // Respaldo: si el correo no salió, el reclamo se envía por WhatsApp para que no se pierda.
+    // 2) Registro garantizado: la hoja se envía por WhatsApp con todos los datos.
     const texto = 'LIBRO DE RECLAMACIONES - ALUNEYA S.A.C. (RUC 20616870701)\nHoja N.° ' + n + '\n\n' +
       Object.keys(datos).map(k => etiquetas[k] + ': ' + datos[k]).join('\n');
-    const wa = document.getElementById('hoja-w
+    document.getElementById('hoja-wa').href = 'https://wa.me/51918158168?text=' + encodeURIComponent(texto);
+    enviar.disabled = false; enviar.textContent = 'Enviar hoja de reclamación';
+
+    document.getElementById('hoja-numero').textContent = 'N.° ' + n + ' · ALUNEYA S.A.C. · RUC 20616870701';
+    const dl = document.getElementById('hoja-datos'); dl.textContent = '';
+    Object.keys(datos).forEach(k => {
+      const dt = document.createElement('dt'); dt.textContent = etiquetas[k];
+      const dd = document.createElement('dd'); dd.textContent = datos[k];
+      dl.append(dt, dd);
+    });
+    form.style.display = 'none';
+    const hoja = document.getElementById('hoja');
+    hoja.classList.add('visible'); hoja.focus();
+    window.scrollTo({top: hoja.offsetTop - 24});
+  });
+})();
+</script>
+</body>
+</html>
